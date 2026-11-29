@@ -1,0 +1,7 @@
+/* Lower the search panel slightly so it has more breathing room over the hero. */
+.search-wrap{margin-top:-14px}
+@media(max-width:600px){.search-wrap{margin-top:-20px}}
+.catalog-status{font-size:10px;color:#777d75;margin:-8px 0 18px}
+.catalog-status.catalog-error{color:#9a5144}
+.room-summary{font-size:10px;color:#777d75;line-height:1.7;margin:13px 0 0;padding-top:10px;border-top:1px solid #efeee9}
+.card-action button:disabled{color:#888;cursor:default}

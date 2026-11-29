@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101411">
+  <meta name="description" content="Découvrez des hôtels d’exception et préparez votre prochain séjour avec Sierra Reserve.">
+  <title>Sierra Reserve — Votre prochain séjour commence ici</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="layout-adjustments.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#accueil" aria-label="Sierra Reserve, accueil"><span class="brand-mark">S</span><span>SIERRA <small>RESERVE</small></span></a>
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#hotels">Les hôtels</a><a href="#experience">L’expérience</a><a href="#reservations">Mes réservations <span class="reservation-count" hidden>0</span></a>
+    </nav>
+    <a class="nav-cta" href="#hotels">Trouver un séjour <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-image"></div><div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> LE GOÛT DES BELLES ESCAPADES</p>
+        <h1>Le prochain chapitre<br>de votre voyage.</h1>
+        <p class="hero-copy">Des adresses choisies avec soin. Des séjours qui restent avec vous.</p>
+        <a class="button button-gold" href="#hotels">Explorer les hôtels <span>↓</span></a>
+      </div>
+      <div class="hero-caption">Séjours singuliers · Souvenirs durables</div>
+      <div class="hero-counter"><strong>01</strong><span> / 03</span><i></i></div>
+    </section>
+
+    <section class="search-wrap" aria-label="Rechercher un hôtel">
+      <form class="search-panel" id="search-form">
+        <label class="search-field destination"><span class="field-icon">⌖</span><span class="field-content"><span class="field-label">DESTINATION</span><input id="destination" type="search" placeholder="Ville ou hôtel" autocomplete="off"></span></label>
+        <label class="search-field"><span class="field-icon">▦</span><span class="field-content"><span class="field-label">ARRIVÉE</span><input id="check-in" type="date"></span></label>
+        <label class="search-field"><span class="field-icon">▦</span><span class="field-content"><span class="field-label">DÉPART</span><input id="check-out" type="date"></span></label>
+        <label class="search-field guests-field"><span class="field-icon">♙</span><span class="field-content"><span class="field-label">VOYAGEURS</span><select id="guests"><option value="1">1 voyageur</option><option value="2" selected>2 voyageurs</option><option value="3">3 voyageurs</option><option value="4">4 voyageurs</option><option value="5">5 voyageurs</option><option value="6">6 voyageurs</option></select></span></label>
+        <button class="search-button" type="submit" aria-label="Rechercher">⌕</button>
+      </form>
+    </section>
+
+    <section class="section hotels-section" id="hotels">
+      <div class="section-heading"><div><p class="eyebrow dark-eyebrow">VOTRE PROCHAINE ESCAPADE</p><h2>Des lieux à part.</h2></div><a class="text-link" href="#hotels">Tous les hôtels <span>↗</span></a></div>
+      <div class="filters" role="group" aria-label="Filtrer les hôtels">
+        <button class="filter active" data-filter="all">Tous les établissements</button>
+      </div>
+      <p class="catalog-status" id="catalog-status" role="status">Connexion au catalogue…</p>
+      <div class="hotel-grid" id="hotel-grid" aria-live="polite"></div>
+      <p class="empty-state" id="empty-state" hidden>Aucun hôtel ne correspond à cette recherche. Essayez une autre destination.</p>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="experience-photo"></div><div class="experience-copy"><p class="eyebrow">L’ART DE PRENDRE LE TEMPS</p><h2>Plus qu’une chambre.<br>Un sentiment.</h2><p>Chaque adresse Sierra Reserve est une invitation à ralentir, à découvrir et à vivre le lieu autrement.</p><div class="experience-points"><span><b>01</b> Des adresses choisies</span><span><b>02</b> Des séjours personnalisés</span><span><b>03</b> Un accueil attentionné</span></div><a class="button button-outline" href="#hotels">Découvrir notre sélection <span>↗</span></a></div>
+    </section>
+
+    <section class="section booking-section" id="reservations"><div class="section-heading"><div><p class="eyebrow dark-eyebrow">VOTRE CARNET DE VOYAGE</p><h2>Mes réservations.</h2></div><span class="booking-note">Retrouvez ici les demandes effectuées sur cet appareil.</span></div><div class="booking-list" id="booking-list"></div></section>
+    <section class="newsletter"><p class="eyebrow">UNE INVITATION AU VOYAGE</p><h2>Des idées de séjour,<br>au bon moment.</h2><p>Recevez de l’inspiration pour votre prochaine escapade.</p><form id="newsletter-form"><label class="sr-only" for="newsletter-email">Votre adresse e-mail</label><input type="email" id="newsletter-email" placeholder="Votre adresse e-mail" required><button type="submit">M’inscrire <span>↗</span></button></form><small>En vous inscrivant, vous acceptez de recevoir nos nouvelles. Désinscription à tout moment.</small></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#accueil"><span class="brand-mark">S</span><span>SIERRA <small>RESERVE</small></span></a><p>Le goût des belles escapades.</p><span>© 2026 Sierra Reserve</span></footer>
+
+  <dialog id="booking-dialog" class="booking-dialog"><button class="dialog-close" aria-label="Fermer">×</button><p class="eyebrow dark-eyebrow">DEMANDE DE RÉSERVATION</p><h2 id="dialog-hotel-name">Votre séjour</h2><p class="dialog-subtitle" id="dialog-hotel-meta"></p><form id="booking-form"><input type="hidden" id="booking-hotel-id"><label>Votre nom<input name="name" required placeholder="Nom et prénom"></label><label>Votre e-mail<input name="email" type="email" required placeholder="vous@exemple.com"></label><div class="date-row"><label>Arrivée<input name="checkIn" type="date" required></label><label>Départ<input name="checkOut" type="date" required></label></div><label>Voyageurs<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label>Un souhait particulier ? <span class="optional">(facultatif)</span><textarea name="request" rows="3" placeholder="Dites-nous en plus sur votre séjour"></textarea></label><button class="button button-dark submit-booking" type="submit">Envoyer ma demande <span>↗</span></button><p class="form-note">Ceci est une demande de démonstration : aucun paiement ni confirmation d’hôtel n’est effectué.</p></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
