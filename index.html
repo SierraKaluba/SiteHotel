@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="layout-adjustments.css">
-  <script src="app.js" defer></script>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -21,6 +21,7 @@
     <nav class="nav-links" aria-label="Navigation principale">
       <a href="#hotels">Les hôtels</a><a href="#experience">L’expérience</a><a href="#reservations">Mes réservations <span class="reservation-count" hidden>0</span></a>
     </nav>
+    <div class="account-actions"><button class="account-link" id="open-login" type="button">Se connecter</button><button class="account-link" id="open-register" type="button">Créer un compte</button><button class="account-link" id="sign-out" type="button" hidden>Déconnexion</button></div>
     <a class="nav-cta" href="#hotels">Trouver un séjour <span>↗</span></a>
   </header>
 
@@ -61,13 +62,14 @@
       <div class="experience-photo"></div><div class="experience-copy"><p class="eyebrow">L’ART DE PRENDRE LE TEMPS</p><h2>Plus qu’une chambre.<br>Un sentiment.</h2><p>Chaque adresse Sierra Reserve est une invitation à ralentir, à découvrir et à vivre le lieu autrement.</p><div class="experience-points"><span><b>01</b> Des adresses choisies</span><span><b>02</b> Des séjours personnalisés</span><span><b>03</b> Un accueil attentionné</span></div><a class="button button-outline" href="#hotels">Découvrir notre sélection <span>↗</span></a></div>
     </section>
 
-    <section class="section booking-section" id="reservations"><div class="section-heading"><div><p class="eyebrow dark-eyebrow">VOTRE CARNET DE VOYAGE</p><h2>Mes réservations.</h2></div><span class="booking-note">Retrouvez ici les demandes effectuées sur cet appareil.</span></div><div class="booking-list" id="booking-list"></div></section>
+    <section class="section booking-section" id="reservations"><div class="section-heading"><div><p class="eyebrow dark-eyebrow">VOTRE CARNET DE VOYAGE</p><h2>Mes réservations.</h2></div><span class="booking-note">Connectez-vous pour retrouver vos demandes sur vos appareils.</span></div><div class="booking-list" id="booking-list"></div></section>
     <section class="newsletter"><p class="eyebrow">UNE INVITATION AU VOYAGE</p><h2>Des idées de séjour,<br>au bon moment.</h2><p>Recevez de l’inspiration pour votre prochaine escapade.</p><form id="newsletter-form"><label class="sr-only" for="newsletter-email">Votre adresse e-mail</label><input type="email" id="newsletter-email" placeholder="Votre adresse e-mail" required><button type="submit">M’inscrire <span>↗</span></button></form><small>En vous inscrivant, vous acceptez de recevoir nos nouvelles. Désinscription à tout moment.</small></section>
   </main>
 
   <footer><a class="brand footer-brand" href="#accueil"><span class="brand-mark">S</span><span>SIERRA <small>RESERVE</small></span></a><p>Le goût des belles escapades.</p><span>© 2026 Sierra Reserve</span></footer>
 
-  <dialog id="booking-dialog" class="booking-dialog"><button class="dialog-close" aria-label="Fermer">×</button><p class="eyebrow dark-eyebrow">DEMANDE DE RÉSERVATION</p><h2 id="dialog-hotel-name">Votre séjour</h2><p class="dialog-subtitle" id="dialog-hotel-meta"></p><form id="booking-form"><input type="hidden" id="booking-hotel-id"><label>Votre nom<input name="name" required placeholder="Nom et prénom"></label><label>Votre e-mail<input name="email" type="email" required placeholder="vous@exemple.com"></label><div class="date-row"><label>Arrivée<input name="checkIn" type="date" required></label><label>Départ<input name="checkOut" type="date" required></label></div><label>Voyageurs<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label>Un souhait particulier ? <span class="optional">(facultatif)</span><textarea name="request" rows="3" placeholder="Dites-nous en plus sur votre séjour"></textarea></label><button class="button button-dark submit-booking" type="submit">Envoyer ma demande <span>↗</span></button><p class="form-note">Ceci est une demande de démonstration : aucun paiement ni confirmation d’hôtel n’est effectué.</p></form></dialog>
+  <dialog id="auth-dialog" class="booking-dialog"><button class="dialog-close auth-close" aria-label="Fermer">×</button><p class="eyebrow dark-eyebrow">ESPACE CLIENT</p><h2 id="auth-title">Connexion</h2><form id="auth-form"><label id="auth-name-wrap" hidden>Nom complet<input name="name" autocomplete="name" placeholder="Nom et prénom"></label><label>Adresse e-mail<input name="email" type="email" autocomplete="email" required placeholder="vous@exemple.com"></label><label>Mot de passe<input name="password" type="password" autocomplete="current-password" minlength="6" required placeholder="6 caractères minimum"></label><button class="button button-dark submit-booking" id="auth-submit" type="submit">Se connecter</button><p class="form-note" id="auth-switch">Pas encore de compte ? <button type="button" class="inline-link" id="auth-switch-button">Créer un compte</button></p><p class="form-note" id="auth-status" role="status"></p></form></dialog>
+  <dialog id="booking-dialog" class="booking-dialog"><button class="dialog-close" aria-label="Fermer">×</button><p class="eyebrow dark-eyebrow">DEMANDE DE RÉSERVATION</p><h2 id="dialog-hotel-name">Votre séjour</h2><p class="dialog-subtitle" id="dialog-hotel-meta"></p><form id="booking-form"><input type="hidden" id="booking-hotel-id"><p class="dialog-subtitle" id="booking-user"></p><label>Chambre<select name="roomId" id="booking-room" required></select></label><div class="date-row"><label>Arrivée<input name="checkIn" type="date" required></label><label>Départ<input name="checkOut" type="date" required></label></div><label>Voyageurs<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label>Nombre de chambres<select name="rooms"><option selected>1</option><option>2</option><option>3</option></select></label><label>Un souhait particulier ? <span class="optional">(facultatif)</span><textarea name="request" rows="3" placeholder="Dites-nous en plus sur votre séjour"></textarea></label><button class="button button-dark submit-booking" type="submit">Envoyer ma demande <span>↗</span></button><p class="form-note">La demande est envoyée à l’hôtelier. Aucun paiement n’est effectué à cette étape.</p></form></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
